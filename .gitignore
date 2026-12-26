@@ -1,0 +1,13 @@
+node_modules/
+app.db
+blobs/
+.space-build/
+.space-build-cvm/
+.space-build-cloudflare/
+.harness/
+*.tsbuildinfo*
+
+client/dist/
+server/dist/
+
+audits/

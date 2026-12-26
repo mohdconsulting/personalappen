@@ -1,0 +1,8 @@
+{
+  "description": "An app for cleaning companies where an employer sends cleaning assignments to staff and staff check in, complete room checklists, and check out.",
+  "entry": "client/dist/index.html",
+  "name": "Personalappen",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "personalappen"
+}
