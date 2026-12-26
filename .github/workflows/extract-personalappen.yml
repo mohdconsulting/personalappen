@@ -1,0 +1,29 @@
+name: Extract Personalappen
+on:
+  push:
+    paths:
+      - '.github/workflows/extract-personalappen.yml'
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract source
+        shell: bash
+        run: |
+          set -e
+          unzip -o personalappen.zip
+          if [ -f personalappen/package.json ] && [ ! -f package.json ]; then
+            shopt -s dotglob nullglob
+            mv personalappen/* .
+            rmdir personalappen
+          fi
+          rm -f personalappen.zip .github/workflows/extract-personalappen.yml
+          rmdir .github/workflows .github 2>/dev/null || true
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m 'Initial Personalappen portal'
+          git push
